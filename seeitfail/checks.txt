@@ -1,0 +1,172 @@
+about: atlasx guards itself: each mutation breaks one rule, and the named test must fail.
+
+=== fenced code is skipped
+file: src/atlasx/check.py
+cmd: python -m pytest -q -p no:cacheprovider tests/test_check.py
+expect: FAILED tests/test_check.py::test_fenced_code_blocks_are_skipped
+--- old
+            fence = opening.group(1)
+            continue
+--- new
+            fence = ""
+--- end
+
+=== a line with the marker is not checked
+file: src/atlasx/check.py
+cmd: python -m pytest -q -p no:cacheprovider tests/test_check.py
+expect: FAILED tests/test_check.py::test_a_line_with_the_marker_is_not_checked
+--- old
+        if IGNORE_MARKER in line:
+--- new
+        if False:
+--- end
+
+=== web links are skipped
+file: src/atlasx/check.py
+cmd: python -m pytest -q -p no:cacheprovider tests/test_check.py
+expect: FAILED tests/test_check.py::test_web_links_anchors_and_patterns_are_skipped
+--- old
+    if not target or target.startswith(("#", "//")) or _SCHEME.match(target):
+--- new
+    if not target or target.startswith(("#", "//")):
+--- end
+
+=== code outside the top folders is skipped
+file: src/atlasx/check.py
+cmd: python -m pytest -q -p no:cacheprovider tests/test_check.py
+expect: FAILED tests/test_check.py::test_code_that_is_not_a_repository_path_is_skipped
+--- old
+    if parts[0] not in tops or any(set(part) == {"."} for part in parts):
+--- new
+    if any(set(part) == {"."} for part in parts):
+--- end
+
+=== a link out of the repository is skipped
+file: src/atlasx/check.py
+cmd: python -m pytest -q -p no:cacheprovider tests/test_check.py
+expect: FAILED tests/test_check.py::test_a_link_out_of_the_repository_is_skipped
+--- old
+    if relative == os.pardir or relative.startswith(os.pardir + os.sep):
+--- new
+    if False:
+--- end
+
+=== changelogs and archives are skipped
+file: src/atlasx/check.py
+cmd: python -m pytest -q -p no:cacheprovider tests/test_check.py
+expect: FAILED tests/test_check.py::test_changelogs_and_archives_are_skipped
+--- old
+    return sorted(path for path in found if not _excluded(path, excludes))
+--- new
+    return sorted(found)
+--- end
+
+=== a name inside an existing package counts as present
+file: src/atlasx/check.py
+cmd: python -m pytest -q -p no:cacheprovider tests/test_check.py
+expect: FAILED tests/test_check.py::test_a_name_inside_an_existing_package_is_not_a_missing_file
+--- old
+    return tree.exists(head) or tree.exists(posixpath.join(folder, head))
+--- new
+    return False
+--- end
+
+=== a shortened path is skipped
+file: src/atlasx/check.py
+cmd: python -m pytest -q -p no:cacheprovider tests/test_check.py
+expect: FAILED tests/test_check.py::test_a_shortened_path_is_skipped
+--- old
+    if parts[0] not in tops or any(set(part) == {"."} for part in parts):
+--- new
+    if parts[0] not in tops:
+--- end
+
+=== git-ignored build output is not reported
+file: src/atlasx/check.py
+cmd: python -m pytest -q -p no:cacheprovider tests/test_check.py
+expect: FAILED tests/test_check.py::test_in_a_git_repository_ignored_build_output_is_not_reported
+--- old
+    return [finding for finding in findings if finding.target not in ignored], len(docs)
+--- new
+    return findings, len(docs)
+--- end
+
+=== a link written as code is not a link
+file: src/atlasx/check.py
+cmd: python -m pytest -q -p no:cacheprovider tests/test_check.py
+expect: FAILED tests/test_check.py::test_a_link_written_as_code_is_not_a_link
+--- old
+            prose = _CODE.sub(lambda match: " " * len(match.group(0)), line)
+--- new
+            prose = line
+--- end
+
+=== a file deleted but not yet committed is missing
+file: src/atlasx/check.py
+cmd: python -m pytest -q -p no:cacheprovider tests/test_check.py
+expect: FAILED tests/test_check.py::test_a_file_deleted_but_not_yet_committed_is_missing
+--- old
+            if name in deleted:
+                continue
+--- new
+--- end
+
+=== the line filter keeps reference definitions
+file: src/atlasx/check.py
+cmd: python -m pytest -q -p no:cacheprovider tests/test_check.py
+expect: FAILED tests/test_check.py::test_a_reference_definition_is_checked
+--- old
+        if "`" not in line and "](" not in line and "]:" not in line:
+--- new
+        if "`" not in line and "](" not in line:
+--- end
+
+=== an indented fence is still a fence
+file: src/atlasx/check.py
+cmd: python -m pytest -q -p no:cacheprovider tests/test_check.py
+expect: FAILED tests/test_check.py::test_an_indented_fence_is_still_a_fence
+--- old
+        fence_like = line.lstrip(" ")[:3] in ("```", "~~~")
+--- new
+        fence_like = line[:3] in ("```", "~~~")
+--- end
+
+=== reference definitions reach the link check
+file: src/atlasx/check.py
+cmd: python -m pytest -q -p no:cacheprovider tests/test_check.py
+expect: FAILED tests/test_check.py::test_a_reference_definition_is_checked
+--- old
+        if "](" in line or "]:" in line:
+--- new
+        if "](" in line:
+--- end
+
+=== NO_COLOR keeps a terminal plain
+file: src/atlasx/colour.py
+cmd: python -m pytest -q -p no:cacheprovider tests/test_colour.py
+expect: FAILED tests/test_colour.py::test_no_color_keeps_a_terminal_plain
+--- old
+    if environ.get("NO_COLOR"):
+        return False
+--- new
+--- end
+
+=== FORCE_COLOR=0 keeps a terminal plain
+file: src/atlasx/colour.py
+cmd: python -m pytest -q -p no:cacheprovider tests/test_colour.py
+expect: FAILED tests/test_colour.py::test_force_color_zero_keeps_a_terminal_plain
+--- old
+    if environ.get("FORCE_COLOR", "").strip() == "0":
+        return False
+--- new
+--- end
+
+=== output to a file stays plain
+file: src/atlasx/colour.py
+cmd: python -m pytest -q -p no:cacheprovider tests/test_colour.py
+expect: FAILED tests/test_colour.py::test_output_that_is_not_a_terminal_stays_plain
+--- old
+    if not (isatty and isatty()):
+        return False
+--- new
+--- end

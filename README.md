@@ -1,0 +1,118 @@
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Marshal-GG/atlasx/main/docs/assets/banner-dark.png">
+    <img alt="atlasx" src="https://raw.githubusercontent.com/Marshal-GG/atlasx/main/docs/assets/banner-light.png" width="520">
+  </picture>
+</h1>
+
+<p align="center">Find references in your docs to files that no longer exist.</p>
+
+<h3 align="center">Rename a file. The build stays green.<br>The docs still point at the old one.</h3>
+
+<p align="center">
+  <img alt="atlasx finds nothing missing. Then src/refunds.py is renamed, and it lists the two docs that still name it." src="https://raw.githubusercontent.com/Marshal-GG/atlasx/main/docs/assets/demo.gif">
+</p>
+
+<p align="center">
+  A moved file breaks no build and fails no test, so nobody notices that the README<br>
+  still names it. atlasx reads your Markdown and lists every path that is gone.
+</p>
+
+<p align="center">
+  <a href="https://pypi.org/project/atlasx/"><img alt="PyPI" src="https://img.shields.io/pypi/v/atlasx"></a>
+  <a href="https://pypi.org/project/atlasx/"><img alt="Python" src="https://img.shields.io/pypi/pyversions/atlasx"></a>
+  <a href="https://github.com/Marshal-GG/atlasx/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Marshal-GG/atlasx/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/Marshal-GG/atlasx/blob/main/LICENSE"><img alt="Licence" src="https://img.shields.io/pypi/l/atlasx"></a>
+</p>
+
+```sh
+pipx install atlasx
+```
+
+Python 3.11 or newer, and nothing else to install. `uv tool install atlasx` and
+`pip install atlasx` work too.
+
+## Why you'll want it
+
+- **Docs go stale without a sound.** A renamed file breaks no build, so the guide that names it
+  stays wrong until someone follows it.
+- **Links and paths written as code.** It checks `[the guide](docs/guide.md)` and `app/main.py:42`
+  alike.
+- **Quiet about examples.** Web links, code blocks, build output, changelogs and archives are left
+  alone, and one marker keeps an example line out.
+- **Made for CI.** It exits with status 1 when it finds a reference to a missing file.
+- **Made for docs written with AI.** An agent writes paths into docs from memory. atlasx checks
+  that each one exists.
+- **Nothing to set up.** No config file and no dependencies: run it at the top of a repository.
+
+## Try it in a minute
+
+At the top of a repository whose docs name its files:
+
+```sh
+atlasx check
+```
+
+```text
+README.md:5: src/refunds.py does not exist
+docs/guide.md:3: src/refunds.py does not exist
+2 references to missing files in 2 of 3 Markdown files
+```
+
+Each line names the Markdown file and the line, then the missing path, both relative to the top of
+the repository. Fix the doc or bring the file back, and run it again until it reads:
+
+```text
+No references to missing files in 3 Markdown files
+```
+
+## What it checks
+
+It reads every Markdown file in the repository. In a git repository, those are the files git
+tracks, and new files that `.gitignore` does not exclude. Outside one, they are every Markdown file
+except those in hidden folders and folders such as `node_modules`, `dist` and `build`.
+
+It checks two kinds of reference:
+
+- **links** to files in the repository, such as `[the guide](docs/guide.md)`;
+- **file paths written as code**, such as `app/main.py` or `app/main.py:42`, when the path starts
+  with a top-level folder of the repository.
+
+It skips web links, anchors, code blocks, paths ignored by git (such as build output), changelogs,
+logs and files in an `archive` folder.
+
+To leave a line out of the check, such as one with an example path, add
+`<!-- atlasx: ignore -->` to that line.
+
+## In CI
+
+```yaml
+- run: pipx install atlasx
+- run: atlasx check
+```
+
+## Options
+
+| Option | What it does |
+|---|---|
+| `--root PATH` | The repository to check. Default: the current folder. |
+| `--exclude GLOB` | Skip matching Markdown files, at the top of the repository or in any folder. You can give it more than once. |
+| `--links-only` | Check links only, not paths written as code. |
+| `--json` | Print the findings as JSON instead. |
+
+For example: `atlasx check --root ../website --exclude "drafts/*"`.
+
+With `--json`, each finding is an object:
+
+```json
+[
+  {"doc": "README.md", "line": 5, "target": "src/refunds.py", "kind": "code"}
+]
+```
+
+`kind` is `link` for a Markdown link and `code` for a path written as code.
+
+## Licence and issues
+
+Apache-2.0. Found a problem, or a reference it should catch? Open an issue at
+[github.com/Marshal-GG/atlasx/issues](https://github.com/Marshal-GG/atlasx/issues).
