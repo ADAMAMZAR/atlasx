@@ -87,7 +87,7 @@ To leave a line out of the check, such as one with an example path, add
 ## In CI
 
 ```yaml
-- uses: Marshal-GG/atlasx@v2026.12.1
+- uses: Marshal-GG/atlasx@v2026.12.2
 ```
 
 Its inputs are `root`, `exclude` (globs separated by spaces) and `links-only`. In any other CI,
