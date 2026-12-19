@@ -1,4 +1,4 @@
-name: atlasx
+name: atlasx check
 description: Find references in your docs to files that no longer exist.
 branding:
   icon: map

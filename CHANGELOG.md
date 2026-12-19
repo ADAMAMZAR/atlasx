@@ -4,6 +4,9 @@ Versions are YEAR.MONTH.PATCH, worked out from the `VERSION` file and the releas
 
 ## Unreleased
 
+- The action is named `atlasx check`: the GitHub Marketplace needs a name no GitHub account
+  already has.
+
 ## 2026.12.1 (2026-12-19)
 
 - A GitHub Action, `uses: Marshal-GG/atlasx@<version>`, runs `atlasx check`, with
