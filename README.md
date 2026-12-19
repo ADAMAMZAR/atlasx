@@ -87,9 +87,11 @@ To leave a line out of the check, such as one with an example path, add
 ## In CI
 
 ```yaml
-- run: pipx install atlasx
-- run: atlasx check
+- uses: Marshal-GG/atlasx@v2026.12.1
 ```
+
+Its inputs are `root`, `exclude` (globs separated by spaces) and `links-only`. In any other CI,
+run `pipx install atlasx`, then `atlasx check`.
 
 ## Options
 

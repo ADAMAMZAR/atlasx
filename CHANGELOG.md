@@ -4,6 +4,8 @@ Versions are YEAR.MONTH.PATCH, worked out from the `VERSION` file and the releas
 
 ## Unreleased
 
+## 2026.12.1 (2026-12-19)
+
 - A GitHub Action, `uses: Marshal-GG/atlasx@<version>`, runs `atlasx check`, with
   `root`, `exclude` and `links-only` as inputs.
 
