@@ -19,10 +19,10 @@
 </p>
 
 <p align="center">
-  <a href="https://pypi.org/project/atlasx/"><img alt="PyPI" src="https://img.shields.io/pypi/v/atlasx"></a>
-  <a href="https://pypi.org/project/atlasx/"><img alt="Python" src="https://img.shields.io/pypi/pyversions/atlasx"></a>
+  <a href="https://pypi.org/project/atlasx/"><img alt="PyPI" src="https://img.shields.io/pypi/v/atlasx?cacheSeconds=3600"></a>
+  <a href="https://pypi.org/project/atlasx/"><img alt="Python" src="https://img.shields.io/pypi/pyversions/atlasx?cacheSeconds=3600"></a>
   <a href="https://github.com/Marshal-GG/atlasx/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Marshal-GG/atlasx/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="https://github.com/Marshal-GG/atlasx/blob/main/LICENSE"><img alt="Licence" src="https://img.shields.io/pypi/l/atlasx"></a>
+  <a href="https://github.com/Marshal-GG/atlasx/blob/main/LICENSE"><img alt="Licence" src="https://img.shields.io/pypi/l/atlasx?cacheSeconds=3600"></a>
 </p>
 
 ```sh

@@ -1,0 +1,48 @@
+name: atlasx
+description: Find references in your docs to files that no longer exist.
+branding:
+  icon: map
+  color: green
+
+inputs:
+  root:
+    description: "The repository to check (default: the workspace)"
+    default: "."
+  exclude:
+    description: "Markdown files to skip, as globs separated by spaces, such as 'drafts/* notes/*'"
+    default: ""
+  links-only:
+    description: "true to check links only, not paths written as code"
+    default: "false"
+  version:
+    description: "The atlasx version to install (default: this action's own version)"
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        ROOT: ${{ inputs.root }}
+        EXCLUDE: ${{ inputs.exclude }}
+        LINKS_ONLY: ${{ inputs.links-only }}
+        VERSION: ${{ inputs.version }}
+        ACTION_REF: ${{ github.action_ref }}
+      run: |
+        version="$VERSION"
+        if [ -z "$version" ] && [[ "$ACTION_REF" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+          version="${ACTION_REF#v}"
+        fi
+        args=(check --root "$ROOT")
+        # The globs are split into words, and must reach atlasx as written, not expanded here.
+        set -f
+        for glob in $EXCLUDE; do
+          args+=(--exclude "$glob")
+        done
+        set +f
+        case "$LINKS_ONLY" in
+          true) args+=(--links-only) ;;
+          false | "") ;;
+          *) echo "atlasx: links-only must be true or false, not '$LINKS_ONLY'" >&2; exit 2 ;;
+        esac
+        pipx run --spec "atlasx${version:+==$version}" atlasx "${args[@]}"
