@@ -11,6 +11,9 @@ uv pip install -e . --group dev
 
 With pip, `python -m pip install -e . --group dev` (pip 25.1 or newer).
 
+A coding agent working here reads [AGENTS.md](../../AGENTS.md): what to read first, and what to run
+before it finishes. `CLAUDE.md` points Claude Code at it.
+
 ## Checks
 
 ```sh

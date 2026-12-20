@@ -99,6 +99,13 @@ inputs are `root`, `exclude` (globs separated by spaces), `links-only` and `vers
 settings in the repository's `pyproject.toml` apply too. In any other CI, run `pipx install atlasx`, then
 `atlasx check`; `--format github` prints the same annotations for GitHub Actions.
 
+## With an AI model
+
+Give your coding agent [the atlasx skill](https://github.com/Marshal-GG/atlasx/tree/main/skills/atlasx).
+It follows the Agent Skills format, so you can copy its folder into your tool's folder of skills.
+The agent then runs atlasx after it renames files or writes docs, finds where each missing file
+went, and fixes the doc.
+
 ## Options
 
 | Option | What it does |
@@ -150,6 +157,7 @@ good place to start, and
 
 ## Licence
 
+Copyright 2026 MarshalX.
 [Apache-2.0](https://github.com/Marshal-GG/atlasx/blob/main/LICENSE). Copies must keep the
 [NOTICE](https://github.com/Marshal-GG/atlasx/blob/main/NOTICE) file, and the licence gives no
 right to the name atlasx.
