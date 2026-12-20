@@ -4,6 +4,8 @@ Versions are YEAR.MONTH.PATCH, worked out from the `VERSION` file and the releas
 
 ## Unreleased
 
+## 2026.12.3 (2026-12-20)
+
 - `[tool.atlasx]` in the checked repository's `pyproject.toml` sets `exclude` and `links-only`
   for every run, CI's included; each `--exclude` adds to it (#8).
 - `atlasx check --format github` prints each finding as a GitHub Actions annotation, which shows
