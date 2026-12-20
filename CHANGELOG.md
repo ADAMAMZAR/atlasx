@@ -4,6 +4,9 @@ Versions are YEAR.MONTH.PATCH, worked out from the `VERSION` file and the releas
 
 ## Unreleased
 
+- A footnote such as `[^1]: Some text.` is no longer read as a link to a file named `Some`;
+  a link written inside a footnote is still checked.
+
 ## 2026.12.3 (2026-12-20)
 
 - `[tool.atlasx]` in the checked repository's `pyproject.toml` sets `exclude` and `links-only`

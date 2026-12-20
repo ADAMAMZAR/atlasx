@@ -53,6 +53,15 @@ def test_a_reference_definition_is_checked(tmp_path):
     assert found(tmp_path) == [("README.md", 3, "docs/guide.md", "link")]
 
 
+def test_a_footnote_is_not_taken_for_a_link(tmp_path):
+    write(
+        tmp_path,
+        "README.md",
+        "A claim.[^1]\n\n[^1]: Some text, and [the guide](docs/gone.md).\n",
+    )
+    assert found(tmp_path) == [("README.md", 3, "docs/gone.md", "link")]
+
+
 def test_a_link_out_of_the_repository_is_skipped(tmp_path):
     write(tmp_path, "README.md", "[x](../elsewhere.md)\n")
     assert found(tmp_path) == []

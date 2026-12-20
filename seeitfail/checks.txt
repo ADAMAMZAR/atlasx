@@ -21,6 +21,16 @@ expect: FAILED tests/test_check.py::test_a_line_with_the_marker_is_not_checked
         if False:
 --- end
 
+=== a footnote is not taken for a link
+file: src/atlasx/check.py
+cmd: python -m pytest -q -p no:cacheprovider tests/test_check.py
+expect: FAILED tests/test_check.py::test_a_footnote_is_not_taken_for_a_link
+--- old
+_REFERENCE = re.compile(r"^ {0,3}\[(?!\^)[^\]\n]+\]:\s*(<[^>\n]+>|\S+)")
+--- new
+_REFERENCE = re.compile(r"^ {0,3}\[[^\]\n]+\]:\s*(<[^>\n]+>|\S+)")
+--- end
+
 === web links are skipped
 file: src/atlasx/check.py
 cmd: python -m pytest -q -p no:cacheprovider tests/test_check.py
