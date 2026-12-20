@@ -33,6 +33,13 @@ runs:
         if [ -z "$version" ] && [[ "$ACTION_REF" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
           version="${ACTION_REF#v}"
         fi
+        # A release runs that release from PyPI.  Anything else, a branch or ./ in this repository's
+        # own CI, runs the code that came with the action, so CI tests the commit it runs on.
+        if [ -n "$version" ]; then
+          spec="atlasx==$version"
+        else
+          spec="$GITHUB_ACTION_PATH"
+        fi
         args=(check --root "$ROOT")
         # The globs are split into words, and must reach atlasx as written, not expanded here.
         set -f
@@ -45,4 +52,9 @@ runs:
           false | "") ;;
           *) echo "atlasx: links-only must be true or false, not '$LINKS_ONLY'" >&2; exit 2 ;;
         esac
-        pipx run --spec "atlasx${version:+==$version}" atlasx "${args[@]}"
+        # Each finding as an annotation on the pull request's line, from the first atlasx that can
+        # write them (2026.12.3); an older version given as `version` prints as it always has.
+        if pipx run --spec "$spec" atlasx check --help | grep -q -- "--format"; then
+          args+=(--format github)
+        fi
+        pipx run --spec "$spec" atlasx "${args[@]}"

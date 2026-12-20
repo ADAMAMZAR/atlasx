@@ -90,8 +90,10 @@ To leave a line out of the check, such as one with an example path, add
 - uses: Marshal-GG/atlasx@v2026.12.2
 ```
 
-Its inputs are `root`, `exclude` (globs separated by spaces) and `links-only`. In any other CI,
-run `pipx install atlasx`, then `atlasx check`.
+Each reference to a missing file shows as an annotation on its line of the pull request. The
+inputs are `root`, `exclude` (globs separated by spaces) and `links-only`, and the settings in
+the repository's `pyproject.toml` apply too. In any other CI, run `pipx install atlasx`, then
+`atlasx check`; `--format github` prints the same annotations for GitHub Actions.
 
 ## Options
 

@@ -170,3 +170,45 @@ expect: FAILED tests/test_colour.py::test_output_that_is_not_a_terminal_stays_pl
         return False
 --- new
 --- end
+
+=== the settings' excludes are used
+file: src/atlasx/cli.py
+cmd: python -m pytest -q -p no:cacheprovider tests/test_check.py
+expect: FAILED tests/test_check.py::test_excludes_from_the_root_add_to_defaults_and_command_line_globs
+--- old
+    excludes = DEFAULT_EXCLUDES + exclude + tuple(args.exclude)
+--- new
+    excludes = DEFAULT_EXCLUDES + tuple(args.exclude)
+--- end
+
+=== an unknown setting is refused
+file: src/atlasx/cli.py
+cmd: python -m pytest -q -p no:cacheprovider tests/test_check.py
+expect: FAILED tests/test_check.py::test_invalid_settings_are_reported_on_stderr
+--- old
+        if key not in ("exclude", "links-only"):
+            raise ValueError(f"unknown setting in [tool.atlasx]: {key}")
+--- new
+        pass
+--- end
+
+=== a comma in an annotation's file name is escaped
+file: src/atlasx/cli.py
+cmd: python -m pytest -q -p no:cacheprovider tests/test_check.py
+expect: FAILED tests/test_check.py::test_github_annotations_escape_the_file_name
+--- old
+    return _escape_message(value).replace(":", "%3A").replace(",", "%2C")
+--- new
+    return _escape_message(value).replace(":", "%3A")
+--- end
+
+=== --json and --format github together are refused
+file: src/atlasx/cli.py
+cmd: python -m pytest -q -p no:cacheprovider tests/test_check.py
+expect: FAILED tests/test_check.py::test_json_and_github_format_together_are_refused
+--- old
+    if args.json and args.format == "github":
+        print("atlasx: --json cannot be combined with --format github", file=sys.stderr)
+        return 2
+--- new
+--- end

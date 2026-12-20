@@ -4,6 +4,13 @@ Versions are YEAR.MONTH.PATCH, worked out from the `VERSION` file and the releas
 
 ## Unreleased
 
+- `[tool.atlasx]` in the checked repository's `pyproject.toml` sets `exclude` and `links-only`
+  for every run, CI's included; each `--exclude` adds to it (#8).
+- `atlasx check --format github` prints each finding as a GitHub Actions annotation, which shows
+  on the pull request's line (#9).
+- The GitHub Action prints its findings that way.  Pinned to a release, it runs that release;
+  otherwise it runs the code it came with, so this repository's CI tests the commit it runs on.
+
 ## 2026.12.2 (2026-12-19)
 
 - The action is named `atlasx check`: the GitHub Marketplace needs a name no GitHub account
