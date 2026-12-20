@@ -1,0 +1,32 @@
+name: A wrong result
+description: atlasx reported a file that exists, or missed one that is gone
+labels: [bug]
+body:
+  - type: textarea
+    id: line
+    attributes:
+      label: The Markdown line
+      description: The line atlasx got wrong, as it is in the file.
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: printed
+    attributes:
+      label: What atlasx printed
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version and system
+      description: What `atlasx --version` prints, and your operating system.
+    validations:
+      required: true

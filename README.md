@@ -95,8 +95,8 @@ To leave a line out of the check, such as one with an example path, add
 ```
 
 Each reference to a missing file shows as an annotation on its line of the pull request. The
-inputs are `root`, `exclude` (globs separated by spaces) and `links-only`, and the settings in
-the repository's `pyproject.toml` apply too. In any other CI, run `pipx install atlasx`, then
+inputs are `root`, `exclude` (globs separated by spaces), `links-only` and `version`, and the
+settings in the repository's `pyproject.toml` apply too. In any other CI, run `pipx install atlasx`, then
 `atlasx check`; `--format github` prints the same annotations for GitHub Actions.
 
 ## Options
@@ -135,7 +135,21 @@ With `--json`, each finding is an object:
 
 `kind` is `link` for a Markdown link and `code` for a path written as code.
 
-## Licence and issues
+## Documentation
 
-Apache-2.0. Found a problem, or a reference it should catch? Open an issue at
-[github.com/Marshal-GG/atlasx/issues](https://github.com/Marshal-GG/atlasx/issues).
+The [docs](https://github.com/Marshal-GG/atlasx/blob/main/docs/README.md) cover how it works,
+every setting and output format, and running it in CI.
+
+## Contributing
+
+Found a problem, or a reference it should catch?
+[Open an issue](https://github.com/Marshal-GG/atlasx/issues). The issues labelled
+[good first issue](https://github.com/Marshal-GG/atlasx/labels/good%20first%20issue) are a
+good place to start, and
+[CONTRIBUTING.md](https://github.com/Marshal-GG/atlasx/blob/main/CONTRIBUTING.md) says how.
+
+## Licence
+
+[Apache-2.0](https://github.com/Marshal-GG/atlasx/blob/main/LICENSE). Copies must keep the
+[NOTICE](https://github.com/Marshal-GG/atlasx/blob/main/NOTICE) file, and the licence gives no
+right to the name atlasx.

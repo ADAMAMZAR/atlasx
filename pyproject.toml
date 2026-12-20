@@ -32,6 +32,7 @@ dependencies = []
 
 [project.urls]
 Homepage = "https://github.com/Marshal-GG/atlasx"
+Documentation = "https://github.com/Marshal-GG/atlasx/tree/main/docs"
 Issues = "https://github.com/Marshal-GG/atlasx/issues"
 Changelog = "https://github.com/Marshal-GG/atlasx/blob/main/CHANGELOG.md"
 

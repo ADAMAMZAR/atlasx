@@ -242,3 +242,15 @@ expect: FAILED tests/test_check.py::test_git_paths_reject_case_mismatches_even_o
             return False
 --- new
 --- end
+
+=== a new release the pins have not caught up with
+file: CHANGELOG.md
+cmd: python -m pytest -q -p no:cacheprovider tests/test_docs.py
+expect: FAILED tests/test_docs.py::test_the_action_is_pinned_to_the_latest_release
+--- old
+## Unreleased
+--- new
+## Unreleased
+
+## 2099.1.0 (2099-01-01)
+--- end

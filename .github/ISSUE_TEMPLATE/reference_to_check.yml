@@ -1,0 +1,16 @@
+name: Something to check
+description: A kind of reference to a file that atlasx should check, or a setting it should have
+labels: [enhancement]
+body:
+  - type: textarea
+    id: example
+    attributes:
+      label: An example
+      description: The Markdown atlasx should read, and what it should report.
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
