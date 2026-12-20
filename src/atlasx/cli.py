@@ -26,6 +26,16 @@ def summary(findings: list[Finding], total: int) -> str:
     return f"{found} in {len({finding.doc for finding in findings})} of {files}"
 
 
+def _escape_message(value: str) -> str:
+    """Escape a workflow-command message, as GitHub's docs require."""
+    return value.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+
+
+def _escape_property(value: str) -> str:
+    """Escape a workflow-command property value, such as the file name."""
+    return _escape_message(value).replace(":", "%3A").replace(",", "%2C")
+
+
 def _settings(path: Path) -> tuple[tuple[str, ...], bool]:
     """Read the extra excludes and links-only setting from the checked repository."""
     try:
@@ -85,7 +95,17 @@ def main(argv: list[str] | None = None) -> int:
         "--links-only", action="store_true", help="check links only, not paths written as code"
     )
     checking.add_argument("--json", action="store_true", help="print the findings as JSON")
+    checking.add_argument(
+        "--format",
+        choices=("text", "github"),
+        default="text",
+        help="text (the default), or github for one ::error annotation per finding",
+    )
     args = parser.parse_args(argv)
+
+    if args.json and args.format == "github":
+        print("atlasx: --json cannot be combined with --format github", file=sys.stderr)
+        return 2
 
     root = Path(args.root)
     if not root.is_dir():
@@ -101,6 +121,11 @@ def main(argv: list[str] | None = None) -> int:
     findings, total = check(root, excludes, links_only or args.links_only)
     if args.json:
         print(json.dumps([dataclasses.asdict(finding) for finding in findings], indent=2))
+    elif args.format == "github":
+        for finding in findings:
+            message = _escape_message(f"{finding.target} does not exist")
+            print(f"::error file={_escape_property(finding.doc)},line={finding.line}::{message}")
+        print(summary(findings, total))
     else:
         palette = colour.for_stream(sys.stdout)
         for finding in findings:
