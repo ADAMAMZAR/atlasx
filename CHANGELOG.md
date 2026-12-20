@@ -4,6 +4,10 @@ Versions are YEAR.MONTH.PATCH, worked out from the `VERSION` file and the releas
 
 ## Unreleased
 
+- A path written as code that starts with `./` or `../` is checked from the doc's own folder, as a
+  link is, so `./images/plan.png` in `docs/guide.md` means `docs/images/plan.png`; one that leaves
+  the repository is skipped (#10).
+
 ## 2026.12.4 (2026-12-20)
 
 - A footnote such as `[^1]: Some text.` is no longer read as a link to a file named `Some`;
