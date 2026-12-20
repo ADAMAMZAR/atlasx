@@ -4,6 +4,8 @@ Versions are YEAR.MONTH.PATCH, worked out from the `VERSION` file and the releas
 
 ## Unreleased
 
+## 2026.12.5 (2026-12-20)
+
 - In a git repository, a link or path whose letter case differs from the file's is reported on
   Windows and macOS too, as it always was on Linux and GitHub (#13).
 - A path written as code that starts with `./` or `../` is checked from the doc's own folder, as a

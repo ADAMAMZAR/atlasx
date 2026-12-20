@@ -91,7 +91,7 @@ To leave a line out of the check, such as one with an example path, add
 ## In CI
 
 ```yaml
-- uses: Marshal-GG/atlasx@v2026.12.4
+- uses: Marshal-GG/atlasx@v2026.12.5
 ```
 
 Each reference to a missing file shows as an annotation on its line of the pull request. The

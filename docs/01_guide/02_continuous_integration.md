@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: Marshal-GG/atlasx@v2026.12.4
+      - uses: Marshal-GG/atlasx@v2026.12.5
 ```
 
 Each reference to a missing file shows as an annotation on its line of the pull request.
@@ -25,7 +25,7 @@ Each reference to a missing file shows as an annotation on its line of the pull 
 
 The settings in the repository's `pyproject.toml` apply as well.
 
-Pinned to a release, such as `v2026.12.4`, the action installs that release from PyPI. Pinned to a
+Pinned to a release, such as `v2026.12.5`, the action installs that release from PyPI. Pinned to a
 branch or a commit, it runs the code that came with it. It installs atlasx with pipx, which
 GitHub's runners already have.
 
