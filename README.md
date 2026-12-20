@@ -99,6 +99,21 @@ inputs are `root`, `exclude` (globs separated by spaces), `links-only` and `vers
 settings in the repository's `pyproject.toml` apply too. In any other CI, run `pipx install atlasx`, then
 `atlasx check`; `--format github` prints the same annotations for GitHub Actions.
 
+## As a pre-commit hook
+
+With [pre-commit](https://pre-commit.com), add atlasx to `.pre-commit-config.yaml`:
+
+```yaml
+repos:
+  - repo: https://github.com/Marshal-GG/atlasx
+    rev: v2026.12.5
+    hooks:
+      - id: atlasx
+```
+
+The hook checks the whole repository on every commit, also when no Markdown file changed, since
+renaming a code file can break the docs that name it.
+
 ## With an AI model
 
 Give your coding agent [the atlasx skill](https://github.com/Marshal-GG/atlasx/tree/main/skills/atlasx).

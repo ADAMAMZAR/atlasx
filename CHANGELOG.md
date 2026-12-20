@@ -4,6 +4,9 @@ Versions are YEAR.MONTH.PATCH, worked out from the `VERSION` file and the releas
 
 ## Unreleased
 
+- atlasx runs as a [pre-commit](https://pre-commit.com) hook, `id: atlasx`, on the whole
+  repository on every commit.
+
 ## 2026.12.5 (2026-12-20)
 
 - In a git repository, a link or path whose letter case differs from the file's is reported on
