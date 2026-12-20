@@ -82,6 +82,9 @@ It checks two kinds of reference:
 It skips web links, anchors, code blocks, paths ignored by git (such as build output), changelogs,
 logs and files in an `archive` folder.
 
+In a git repository, letter case counts, as it does on Linux and on GitHub: a link to
+`guide/setup.md` does not find `guide/Setup.md`.
+
 To leave a line out of the check, such as one with an example path, add
 `<!-- atlasx: ignore -->` to that line.
 
