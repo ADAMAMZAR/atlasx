@@ -81,6 +81,10 @@ It checks two kinds of reference:
 It skips web links, anchors, code blocks, paths ignored by git (such as build output), changelogs,
 logs and files in an `archive` folder.
 
+In a git repository, a path whose letter case differs from the file's, such as `setup.md` for a
+file named `Setup.md`, is reported as missing on every system: Windows and macOS would find it,
+but Linux and GitHub would not.
+
 To leave a line out of the check, such as one with an example path, add
 `<!-- atlasx: ignore -->` to that line.
 

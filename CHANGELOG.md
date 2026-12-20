@@ -4,6 +4,10 @@ Versions are YEAR.MONTH.PATCH, worked out from the `VERSION` file and the releas
 
 ## Unreleased
 
+- In a git repository, a link or path whose letter case differs from the file's, such as
+  `docs/setup.md` for `docs/Setup.md`, is reported as missing on Windows and macOS too, as it
+  already was on Linux and GitHub.
+
 ## 2026.12.4 (2026-12-20)
 
 - A footnote such as `[^1]: Some text.` is no longer read as a link to a file named `Some`;

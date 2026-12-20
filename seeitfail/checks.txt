@@ -222,3 +222,13 @@ expect: FAILED tests/test_check.py::test_json_and_github_format_together_are_ref
         return 2
 --- new
 --- end
+
+=== a path git lists only in another letter case is missing
+file: src/atlasx/check.py
+cmd: python -m pytest -q -p no:cacheprovider tests/test_check.py
+expect: FAILED tests/test_check.py::test_a_link_whose_letter_case_differs_from_the_file_is_missing
+--- old
+        if relative.casefold() in self.folded:
+            return False
+--- new
+--- end

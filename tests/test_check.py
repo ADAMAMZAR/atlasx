@@ -374,3 +374,55 @@ def test_json_and_github_format_together_are_refused(tmp_path, capsys):
     captured = capsys.readouterr()
     assert captured.out == ""
     assert "--json cannot be combined with --format github" in captured.err
+
+
+def _ignoring_case(monkeypatch) -> None:
+    """Make the disk find a path in any letter case, as on Windows and macOS."""
+    exists = Path.exists
+
+    def found_in_any_case(path: Path) -> bool:
+        if exists(path):
+            return True
+        parent = path.parent
+        if parent == path or not found_in_any_case(parent) or not parent.is_dir():
+            return False
+        return any(child.name.casefold() == path.name.casefold() for child in parent.iterdir())
+
+    monkeypatch.setattr(Path, "exists", found_in_any_case)
+
+
+@pytest.mark.skipif(shutil.which("git") is None, reason="needs git")
+def test_a_link_whose_letter_case_differs_from_the_file_is_missing(tmp_path, monkeypatch):
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    write(tmp_path, "docs/Setup.md")
+    write(tmp_path, "Guides/intro.md")
+    write(
+        tmp_path,
+        "README.md",
+        "[setup](docs/setup.md), [Setup](docs/Setup.md), [intro](guides/intro.md)"
+        " and `guides/intro.md`.\n",
+    )
+    expected = [
+        ("README.md", 1, "docs/setup.md", "link"),
+        ("README.md", 1, "guides/intro.md", "link"),
+    ]
+    assert found(tmp_path) == expected
+    _ignoring_case(monkeypatch)
+    assert found(tmp_path) == expected
+
+
+@pytest.mark.skipif(shutil.which("git") is None, reason="needs git")
+def test_a_path_git_does_not_list_in_any_case_is_still_asked_of_the_disk(tmp_path, monkeypatch):
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    write(tmp_path, ".gitignore", "dist/\n")
+    write(tmp_path, "dist/App.exe")
+    write(tmp_path, "README.md", "Run [the build](dist/App.exe), or [this](dist/app.exe).\n")
+    _ignoring_case(monkeypatch)
+    assert found(tmp_path) == []
+
+
+def test_outside_git_the_disk_decides_the_letter_case(tmp_path, monkeypatch):
+    write(tmp_path, "docs/Setup.md")
+    write(tmp_path, "README.md", "[setup](docs/setup.md)\n")
+    _ignoring_case(monkeypatch)
+    assert found(tmp_path) == []
