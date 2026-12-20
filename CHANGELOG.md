@@ -4,6 +4,9 @@ Versions are YEAR.MONTH.PATCH, worked out from the `VERSION` file and the releas
 
 ## Unreleased
 
+- A link whose text wraps onto the next line of a paragraph, such as `[development` then
+  `guide](docs/guide.md)`, is checked, and reported on the line that holds its target.
+
 ## 2026.12.5 (2026-12-20)
 
 - In a git repository, a link or path whose letter case differs from the file's is reported on

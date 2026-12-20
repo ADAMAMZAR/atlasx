@@ -6,9 +6,11 @@ cmd: python -m pytest -q -p no:cacheprovider tests/test_check.py
 expect: FAILED tests/test_check.py::test_fenced_code_blocks_are_skipped
 --- old
             fence = opening.group(1)
+            opened = ""
             continue
 --- new
             fence = ""
+            opened = ""
 --- end
 
 === a line with the marker is not checked
@@ -253,4 +255,14 @@ expect: FAILED tests/test_docs.py::test_the_action_is_pinned_to_the_latest_relea
 ## Unreleased
 
 ## 2099.1.0 (2099-01-01)
+--- end
+
+=== a link whose text wraps onto the next line is checked
+file: src/atlasx/check.py
+cmd: python -m pytest -q -p no:cacheprovider tests/test_check.py
+expect: FAILED tests/test_check.py::test_a_link_wrapped_onto_the_next_line_is_checked
+--- old
+            if earlier:
+--- new
+            if False:
 --- end
