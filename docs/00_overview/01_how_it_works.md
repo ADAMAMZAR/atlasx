@@ -48,6 +48,9 @@ not on that list is then looked for on the disk, so a file git ignores, such as 
 counts as present. A missing path that git ignores is not reported either: a doc may name a file
 that only a build makes.
 
+Letter case counts, as it does on Linux and on GitHub: a path that git lists only in another case
+is missing, even on Windows or macOS, whose disks would find it.
+
 Anywhere else, each path is looked for on the disk.
 
 ## What it leaves alone
